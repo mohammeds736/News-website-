@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أخبار اليوم - الموقع الإخباري الرائد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* التصميم العلوي */
+        header {
+            background: linear-gradient(to right, #1a237e, #283593);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-left: 10px;
+        }
+        
+        .search-bar {
+            display: flex;
+        }
+        
+        .search-bar input {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+            width: 250px;
+        }
+        
+        .search-bar button {
+            background: #f44336;
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        
+        .breaking-news {
+            background-color: #f44336;
+            padding: 10px 15px;
+            border-radius: 5px;
+            animation: blink 2s infinite;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+        
+        /* شريط التنقل */
+        nav {
+            background-color: #3949ab;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            padding: 15px 0;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            transition: background 0.3s;
+            display: block;
+        }
+        
+        .nav-links a:hover {
+            background-color: #283593;
+        }
+        
+        /* المحتوى الرئيسي */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        /* الأخبار العاجلة */
+        .breaking-container {
+            background-color: #ffebee;
+            border: 2px solid #f44336;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .breaking-title {
+            color: #f44336;
+            font-size: 24px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .breaking-title i {
+            margin-left: 10px;
+        }
+        
+        .breaking-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .hacker-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .hacker-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* البطاقات الإخبارية */
+        .news-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .news-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .news-content {
+            padding: 15px;
+        }
+        
+        .news-date {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .news-date i {
+            margin-left: 5px;
+        }
+        
+        .news-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #1a237e;
+        }
+        
+        .read-more {
+            display: inline-block;
+            margin-top: 10px;
+            color: #3949ab;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .read-more:hover {
+            text-decoration: underline;
+        }
+        
+        /* الشريط الجانبي */
+        .sidebar {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-title {
+            font-size: 20px;
+            color: #1a237e;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3949ab;
+            margin-bottom: 15px;
+        }
+        
+        /* الفيديوهات */
+        .video-container {
+            margin-bottom: 20px;
+        }
+        
+        .video-placeholder {
+            background: #e0e0e0;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            color: #555;
+            position: relative;
+        }
+        
+        .play-button {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .play-button i {
+            color: #f44336;
+            font-size: 24px;
+        }
+        
+        /* النشرة البريدية */
+        .newsletter {
+            background: #e8eaf6;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .newsletter h3 {
+            margin-bottom: 15px;
+            color: #1a237e;
+        }
+        
+        .newsletter form {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .newsletter input {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .newsletter button {
+            background: #3949ab;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        /* التذييل */
+        footer {
+            background: #1a237e;
+            color: white;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 20px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #3949ab;
+            margin-top: 20px;
+        }
+        
+        /* التجاوب مع الشاشات */
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-bar input {
+                width: 100%;
+            }
+            
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+            }
+            
+            .breaking-content {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الرأس -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="#" class="logo"><i class="fas fa-newspaper"></i> أخبار اليوم</a>
+                <div class="search-bar">
+                    <input type="text" placeholder="ابحث في الموقع...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            <div class="breaking-news">عاجل: اختراق بنك أوروبي من قبل هاكر يمني - التفاصيل كاملة</div>
+        </div>
+        
+        <nav>
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="#"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="#"><i class="fas fa-globe"></i> عالمية</a></li>
+                    <li><a href="#"><i class="fas fa-business-time"></i> أعمال</a></li>
+                    <li><a href="#"><i class="fas fa-basketball-ball"></i> رياضة</a></li>
+                    <li><a href="#"><i class="fas fa-microchip"></i> تكنولوجيا</a></li>
+                    <li><a href="#"><i class="fas fa-video"></i> فيديوهات</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <!-- خبر عاجل -->
+        <div class="breaking-container">
+            <h2 class="breaking-title"><i class="fas fa-exclamation-circle"></i> خبر عاجل</h2>
+            <div class="breaking-content">
+                <div class="hacker-info">
+                    <h3>الاستخبارات الأوروبية تكشف عن هاكر يمني وراء اختراق بنك إسباني</h3>
+                    <p><strong>التاريخ:</strong> ١٥ أكتوبر ٢٠٢٣</p>
+                    <p><strong>الوقت:</strong> ٠٨:٣٠ صباحاً (توقيت وسط أوروبا)</p>
+                    <p><strong>البنك المستهدف:</strong> Banco Madrid</p>
+                    <p>كشفت أجهزة الاستخبارات الأوروبية المتخصصة في الأمن السبراني عن هوية هاكر من اليمن يدعى كليم جميل محمد، والمعروف باسم "المفشوع"، وراء الهجوم الإلكتروني على بنك Banco Madrid الإسباني.</p>
+                    <p>ووفقاً للبيانات الصادرة عن مركز الأمن السبراني الأوروبي، فإن الهجوم تم صباح اليوم وقد استهدف الخوادم الرئيسية للبنك، حيث تمكن الهاكر من اختراق النظام لمدة ٣ ساعات قبل اكتشافه.</p>
+                    <p>وأضاف التقرير أن عملية الاختراق لم تؤدي إلى تسرب بيانات العملاء بسبب أنظمة الحماية الاحتياطية التي تم تفعيلها بشكل فوري.</p>
+                    <p>وقد أصدر البنك بياناً رسمياً يؤكد فيه أن العمليات المصرفية عادت إلى طبيعتها وأن جميع الحسابات محمية بشكل كامل.</p>
+                </div>
+                <div>
+                    <img src="https://via.placeholder.com/400x250/1a237e/ffffff?text=صورة+الهاكر+المفشوع" alt="صورة الهاكر المفشوع" class="hacker-image">
+                    <p style="text-align: center; margin-top: 10px;">كليم جميل محمد (المعروف باسم المفشوع)</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- المحتوى الرئيسي -->
+        <div class="main-content">
+            <!-- قسم الأخبار -->
+            <div class="news-section">
+                <h2 style="color: #1a237e; margin-bottom: 20px;">أحدث الأخبار</h2>
+                
+                <div class="news-card">
+                    <img src="https://via.placeholder.com/600x300/3949ab/ffffff?text=أخبار+الاقتصاد" alt="أخبار الاقتصاد">
+                    <div class="news-content">
+                        <div class="news-date"><i class="far fa-calendar-alt"></i> ١٤ أكتوبر ٢٠٢٣</div>
+                        <h3 class="news-title">ارتفاع أسعار النفط بسبب التوترات في الشرق الأوسط</h3>
+                        <p>شهدت أسواق النفط العالمية ارتفاعاً ملحوظاً في الأسعار بسبب التوترات الجيوسياسية في منطقة الشرق الأوسط، حيث تجاوز سعر برميل النفط 95 دولاراً لأول مرة هذا العام.</p>
+                        <a href="#" class="read-more">قراءة المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <img src="https://via.placeholder.com/600x300/00838f/ffffff?text=أخبار+الرياضة" alt="أخبار الرياضة">
+                    <div class="news-content">
+                        <div class="news-date"><i class="far fa-calendar-alt"></i> ١٣ أكتوبر ٢٠٢٣</div>
+                        <h3 class="news-title">فريق الوطني يتأهل لكأس العالم بعد فوز تاريخي</h3>
+                        <p>تأهل المنتخب الوطني إلى نهائيات كأس العالم بعد فوزه التاريخي على منافسه بثلاثة أهداف مقابل لا شيء، في المباراة التي جمعتهما على ملعب المدينة الرياضية.</p>
+                        <a href="#" class="read-more">قراءة المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <img src="https://via.placeholder.com/600x300/00695c/ffffff?text=أخبار+التكنولوجيا" alt="أخبار التكنولوجيا">
+                    <div class="news-content">
+                        <div class="news-date"><i class="far fa-calendar-alt"></i> ١٢ أكتوبر ٢٠٢٣</div>
+                        <h3 class="news-title">شركة تكنولوجيا تعلن عن هاتف ذكي بشاشة قابلة للطي</h3>
+                        <p>كشفت شركة التكنولوجيا العملاقة عن هاتفها الذكي الجديد بشاشة قابلة للطي، والذي يعد ثورة في عالم الهواتف الذكية حيث يجمع بين متانة التصنيع وتقنية الشاشة المتطورة.</p>
+                        <a href="#" class="read-more">قراءة المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <img src="https://via.placeholder.com/600x300/5c6bc0/ffffff?text=أخبار+السياسة" alt="أخبار السياسة">
+                    <div class="news-content">
+                        <div class="news-date"><i class="far fa-calendar-alt"></i> ١١ أكتوبر ٢٠٢٣</div>
+                        <h3 class="news-title">قمة عربية أوروبية تناقش سبل التعاون الاقتصادي والأمني</h3>
+                        <p>انطلقت اليوم في بروكسل أعمال القمة العربية الأوروبية التي تناقش سبل تعزيز التعاون الاقتصادي والأمني بين الجانبين، amid تطورات إقليمية ودولية متسارعة.</p>
+                        <a href="#" class="read-more">قراءة المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الشريط الجانبي -->
+            <div class="sidebar">
+                <h3 class="sidebar-title">أهم الفيديوهات</h3>
+                
+                <div class="video-container">
+                    <div class="video-placeholder">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <p style="text-align: center; margin-top: 10px;">تقارير خاصة: الأمن السبراني في العالم العربي</p>
+                </div>
+                
+                <div class="video-container">
+                    <div class="video-placeholder">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <p style="text-align: center; margin-top: 10px;">مقابلة حصرية مع مسؤول أوروبي حول الاختراق</p>
+                </div>
+                
+                <div class="video-container">
+                    <div class="video-placeholder">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <p style="text-align: center; margin-top: 10px;">كيف تحمي حساباتك المصرفية من الاختراق؟</p>
+                </div>
+                
+                <h3 class="sidebar-title" style="margin-top: 30px;">أخبار شائعة</h3>
+                <ul style="list-style: none;">
+                    <li style="padding: 10px 0; border-bottom: 1px solid #eee;"><i class="fas fa-fire" style="color: #ff5722; margin-left: 5px;"></i> زلزال يضرب منطقة Pacific الساحل</li>
+                    <li style="padding: 10px 0; border-bottom: 1px solid #eee;"><i class="fas fa-fire" style="color: #ff5722; margin-left: 5px;"></i> انتخابات رئاسية في أكبر دولة أفريقية</li>
+                    <li style="padding: 10px 0; border-bottom: 1px solid #eee;"><i class="fas fa-fire" style="color: #ff5722; margin-left: 5px;"></i> انطلاق قمة المناخ في نيويورك</li>
+                    <li style="padding: 10px 0; border-bottom: 1px solid #eee;"><i class="fas fa-fire" style="color: #ff5722; margin-left: 5px;"></i> اكتشاف دواء جديد لعلاج السرطان</li>
+                    <li style="padding: 10px 0;"><i class="fas fa-fire" style="color: #ff5722; margin-left: 5px;"></i> إطلاق صاروخ جديد إلى المحطة الفضائية</li>
+                </ul>
+
+                <div class="newsletter">
+                    <h3>النشرة البريدية</h3>
+                    <p>اشترك في نشرتنا البريدية لتصلك آخر الأخبار العاجلة</p>
+                    <form>
+                        <input type="text" placeholder="اسمك">
+                        <input type="email" placeholder="بريدك الإلكتروني">
+                        <button>اشترك الآن</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن الموقع</h3>
+                    <p>موقع أخبار اليوم هو منصة إخبارية رائدة تقدم أحدث الأخبار المحلية والعالمية على مدار الساعة بموضوعية ومهنية.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">الرئيسية</a></li>
+                        <li><a href="#">عن nosotros</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                        <li><a href="#">شروط الاستخدام</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> شارع الصحافة, الرياض, المملكة العربية السعودية</p>
+                    <p><i class="fas fa-phone"></i> 966123456789+</p>
+                    <p><i class="fas fa-envelope"></i> info@akhbar-alyoum.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة © 2023 موقع أخبار اليوم</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // تحديث الوقت والتاريخ
+        function updateDateTime() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = now.toLocaleDateString('ar-AR', options);
+            const timeString = now.toLocaleTimeString('ar-AR');
+            
+            document.getElementById('current-date').innerText = dateString;
+            document.getElementById('current-time').innerText = timeString;
+        }
+        
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+
+        // تأثيرات للفيديوهات
+        document.querySelectorAll('.play-button').forEach(button => {
+            button.addEventListener('click', function() {
+                alert('تشغيل الفيديو - هذه وظيفة تجريبية');
+            });
+        });
+    </script>
+</body>
+</html>
